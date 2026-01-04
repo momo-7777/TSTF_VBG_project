@@ -1,0 +1,35 @@
+data:
+  source_dir: D:/project
+  recursive: false
+  extensions:
+    - .pcd
+preprocess:
+  voxel_down_sample: 0.05
+  stat_nb_neighbors: 20
+  stat_std_ratio: 2.0
+  radius: 0.2
+  radius_nb_points: 8
+  estimate_normals: true
+slam:
+  pose_source: icp
+  initial_pose: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+mapping:
+  voxel_size: 0.1
+  block_resolution: 16
+  sdf_trunc: 0.3
+  max_weight: 100.0
+elevation:
+  resolution: 0.1
+  async_workers: 2
+  conversion_interval: 50
+  obstacle_clearance: 0.05  # 降低到0.15m以检测低矮障碍物（默认0.3m）
+  obstacle_min_weight: 50.0
+  obstacle_max_weight: 20.0
+  max_obstacle_height: 2.5
+query:
+  min_weight: 50.0
+  use_cache: true
+visualization:
+  maps_dir: artifacts/maps1
+
+
